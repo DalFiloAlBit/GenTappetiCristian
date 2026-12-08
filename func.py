@@ -27,7 +27,20 @@ def diagonali(x: int, y: int, colors: int, color_code_list: list[int] = None) ->
         return ((x + y) // 2) % colors
     return color_code_list[((x + y) // 2) % colors]
     #pattern della scacchiera solo che divido la somma per 2 per dare diagonali piu spesse
+
+def strisceOblique(x: int, y: int, colors: int, color_code_list: list[int] = None) -> int:
+    stripe = ((x - abs(y)) // 2) % colors
+    if color_code_list is None:
+        return stripe
+    return color_code_list[stripe]
+
 def solid(x: int, y: int, colors: int, color_code_list: list[int] = None) -> int:
     if color_code_list is None:
         return colors            # "uno 4;" -> colore 4
     return color_code_list[0]    # "uno 1 4;" -> colore 4 (stessa forma delle altre)
+
+def rombiConcentrici(x: int, y: int, colors: int, color_code_list: list[int] = None) -> int:
+    ring = ((abs(x) + abs(y)) // 2) % colors
+    if color_code_list is None:
+        return ring
+    return color_code_list[ring]

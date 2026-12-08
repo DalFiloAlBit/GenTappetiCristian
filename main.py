@@ -18,8 +18,8 @@ y indica l'asse orizzontale, x quello verticale
 
 #creiamo la matrice tramite funzioni esterne per poter modificare i singoli bit di essa
 # (altrimenti dovremmo usare.append complicando il codice)
-altezza=57
-larghezza=61
+altezza=132
+larghezza=62
 matriceBit = build_matrice(altezza, larghezza, 0)
 
 
@@ -43,34 +43,46 @@ def main_mat(x: int,y: int):
     if x==8: return 0
     if x==10: return scacchiera(x, y, 2, [4,1])
     if x<12: return scacchiera(x, y, 2, [0,2])
-    if x<16: return diagonali(x//2, -y//2, 9, [5,8,6,5,0,2,8,3,1])
+    if x<16: return diagonali(x, -y//3, 9, [5,8,6,5,0,2,8,3,1])
     if x==17: return scacchiera(x, y, 2, [4,1])
     if x<19: return scacchiera(x, y, 2, [0,2])
     if x==19: return 0
     if x==21: return 3
     if x<23: return 1
     if x==23: return 0
-    if x<27 and y<larghezza/2: return diagonali(x, (y-5)//3, 6, [3,8,2,1,5,0])
-    if x<27 and y>larghezza/2: return diagonali(-x, (y+16)//3, 6, [0,5,1,2,8,3])
-    if x<30 and y<larghezza/2: return diagonali(-x, (y+10)//3, 6, [3,8,2,1,5,0])
-    if x<30 and y>larghezza/2: return diagonali(x, (y+1)//3, 6, [0,5,1,2,8,3])
-
+    if x<31: return rombiConcentrici(x-27, (y-larghezza//2+1)//2, 6, [3,8,2,1,5,0])
+    if x < 34: return strisceOblique(-x, (y-larghezza//2+1)//2, 6, [8,2,1,4,0,3])
+    if x < 36: return strisceOblique(x, (y-larghezza//2+1)//2, 6, [4,0,3,8,2,1])
+    if x<44: return rombiConcentrici(x-40, (y-larghezza//2+1)//2, 6, [3,8,2,1,5,0])
+    if x==44: return 0
+    if x==46: return 3
+    if x<48: return 1
+    if x==48: return 0
+    if x==50: return scacchiera(x, y, 2, [4,1])
+    if x<52: return scacchiera(x, y, 2, [0,2])
+    if x<56: return diagonali(x, -y//3, 9, [5,8,6,5,0,2,8,3,1])
+    if x==57: return scacchiera(x, y, 2, [4,1])
+    if x<59: return scacchiera(x, y, 2, [0,2])
+    if x==59: return 8
+    if x<66: return strisceOblique((x-63), (y-larghezza//2+2)//4, 6, [1,2,0,6,8,5])
     return 0
-
 
 #ciclo per scorrere la matrice dove x e y prendono i valori delle coordinate di ciascun pixel del tappeto
 for x in range(0,altezza):
     for y in range(0,larghezza):
-        matriceBit[x][y]= main_mat(x, y)
+        if x<=(altezza-1)//2:
+            matriceBit[x][y]= main_mat(x, y)
+        else:
+            matriceBit[x][y]= main_mat(altezza-x-1, y)
 
 
 
 printMatriceBit(matriceBit)
-printMatrice(matriceBit)
+#printMatrice(matriceBit)
 rg.rug_matrix=matriceBit
 rg.color_dict=colorDict
 rg.width=larghezza
 rg.height=altezza
 rg.write_file("rug1.rug")
-renderImg(matriceBit, colorDict).save("output/palette.png")
-sleep(2)
+renderImg(matriceBit, colorDict).save("output/out2.png")
+renderPalette(colorDict).save("output/palette_codici.png")
