@@ -73,7 +73,7 @@ for x in range(0,altezza):
         if x<=(altezza-1)//2:
             matriceBit[x][y]= main_mat(x, y)
         else:
-            matriceBit[x][y]= main_mat(altezza-x-1, y)
+            matriceBit[x][y]= main_mat(altezza-x-1, larghezza-y-1)
 
 
 
