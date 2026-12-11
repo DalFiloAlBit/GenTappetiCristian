@@ -2,7 +2,7 @@
 
 ## Requisiti
 
-- Python 3 installato
+- Python 3.10 o successivo installato
 - Git installato
 
 ## Clonare il repository
@@ -40,25 +40,42 @@ Quando l'ambiente virtuale è attivo, il suo nome (`venv`) compare nel prompt de
 
 ## Installare le dipendenze
 
-Se nel repository è presente `requirements.txt`, installa le dipendenze con:
+Installa il package in modalità editable, Pillow e gli strumenti di test con:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -e ".[test]"
 ```
 
-## Eseguire il programma
+## Eseguire i generatori
 
-Con l'ambiente virtuale attivo, avvia `main.py`:
+Con l'ambiente virtuale attivo, avvia uno dei generatori come modulo:
 
 ```bash
-python main.py
+python -m dal_filo_al_bit.generators.manual
+python -m dal_filo_al_bit.generators.configured
+python -m dal_filo_al_bit.generators.from_hash
 ```
 
-Su Linux/macOS, se `python` non è disponibile, usa:
+Il generatore manuale mantiene anche l'entry point storico `python main.py`; gli altri wrapper compatibili sono `python main_mat.py` e `python rugFromHash.py`. I percorsi predefiniti sono `output/rug1-manual.rug`, `output/out2.png`, `output/out3.png`, `output/palette_codici.png` e `output/testGen.png`. Il lettore `.rug` può essere avviato con `python -m dal_filo_al_bit.rug_file` e salva `output/rug1-manual.png`.
+
+## Struttura
+
+- `src/dal_filo_al_bit/` — package con pattern, applicatore, renderer, parser `.rug` e i tre generatori.
+- `tests/` — test dei pattern, dei generatori e del formato seed.
+- `assets/references/` — immagini di riferimento del modello.
+- `assets/rug_samples/` — campioni `.rug` conservati e catalogati in `README.md`.
+- `examples/legacy/tappeto1/` — sorgenti e immagine del sottoprogetto storico.
+- `output/` — output generati o storici; non sono esclusi dal controllo versione.
+
+## Test
+
+Esegui la suite con il runner standard della libreria Python:
 
 ```bash
-python3 main.py
+python -m unittest discover -s tests
 ```
+
+È disponibile anche la configurazione pytest nel `pyproject.toml` (`python -m pytest`). I test attuali segnalano tre asserzioni preesistenti in `test_rug_from_hash.py`: `get_n_digit` aggiunge 1 alla cifra decimale estratta. Questo riordino conserva tale comportamento e registra il problema senza modificare o indebolire i test.
 
 ## Disattivare l'ambiente virtuale
 
